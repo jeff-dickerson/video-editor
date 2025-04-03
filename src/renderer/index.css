@@ -1,0 +1,33 @@
+@import './styles/variables.css';
+@import './styles/layout.css';
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  overflow: hidden;
+}
+
+#root {
+  height: 100%;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.05);
+  border-radius: var(--border-radius-md);
+  color: var(--color-text-hint);
+  font-weight: 500;
+  border: 2px dashed var(--color-divider);
+} 

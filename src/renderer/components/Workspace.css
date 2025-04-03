@@ -1,0 +1,71 @@
+.workspace {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background-color: #f9f9f9;
+}
+
+.workspace-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.video-section {
+  display: flex;
+  flex-direction: column;
+  width: 60%;
+  border-right: 1px solid #ddd;
+  background-color: #000;
+}
+
+.transcript-section {
+  flex: 1;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.video-controls {
+  display: flex;
+  padding: 10px;
+  background-color: #1e1e1e;
+  gap: 10px;
+}
+
+.video-controls button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 4px;
+  background-color: #007acc;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.video-controls button:hover {
+  background-color: #0062a3;
+}
+
+.video-controls button:disabled {
+  background-color: #686868;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .workspace-content {
+    flex-direction: column;
+  }
+  
+  .video-section, .transcript-section {
+    width: 100%;
+    height: 50%;
+  }
+  
+  .video-section {
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+  }
+} 

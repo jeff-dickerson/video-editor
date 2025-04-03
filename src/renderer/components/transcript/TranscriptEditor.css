@@ -1,0 +1,160 @@
+.transcript-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #fff;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.transcript-toolbar {
+  display: flex;
+  padding: 8px 12px;
+  background-color: #f5f5f5;
+  border-bottom: 1px solid #ddd;
+}
+
+.transcript-toolbar button {
+  background-color: var(--color-surface-variant);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  cursor: pointer;
+}
+
+.transcript-toolbar .cancel-button {
+  background-color: var(--color-error);
+  color: var(--color-text-inverted);
+  margin-left: auto;
+}
+
+.transcript-content {
+  flex: 1;
+  overflow: auto;
+  padding: 0;
+}
+
+.editable-transcript {
+  min-height: 100%;
+  outline: none;
+  line-height: 1.5;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #888;
+  font-style: italic;
+}
+
+.transcription-progress {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #f9f9f9;
+}
+
+.progress-bar {
+  height: 8px;
+  background-color: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: #007acc;
+  transition: width 0.3s ease;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #555;
+}
+
+.progress-phase {
+  text-transform: capitalize;
+  font-weight: 500;
+}
+
+.progress-message {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+.transcript-error {
+  padding: 12px;
+  background-color: #ffebee;
+  color: #d32f2f;
+  font-size: 14px;
+  border-left: 4px solid #d32f2f;
+  margin: 10px;
+}
+
+.transcript-error p {
+  margin: 0;
+  color: var(--color-error);
+}
+
+.cancel-button {
+  padding: 6px 12px;
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cancel-button:hover {
+  background-color: #b71c1c;
+}
+
+.transcript-help {
+  padding: 8px 12px;
+  background-color: #f8f8f8;
+  border-top: 1px solid #ddd;
+  font-size: 12px;
+  color: #666;
+  display: flex;
+  align-items: center;
+}
+
+.transcript-help kbd {
+  display: inline-block;
+  padding: 3px 6px;
+  font-family: monospace;
+  background-color: #eee;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+  margin-right: 8px;
+  font-size: 11px;
+  color: #444;
+}
+
+.auto-scroll-notice {
+  margin-left: 12px;
+  color: #999;
+  font-style: italic;
+  font-size: 11px;
+  animation: fade-in 0.3s ease-in-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.help-separator {
+  margin: 0 8px;
+  color: #888;
+  font-size: 10px;
+} 

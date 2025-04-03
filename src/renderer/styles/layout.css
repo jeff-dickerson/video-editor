@@ -1,0 +1,93 @@
+@import './variables.css';
+
+.app-container {
+  display: grid;
+  width: 100vw;
+  height: 100vh;
+  grid-template-areas:
+    "header header header"
+    "video transcript scene-rail"
+    "timeline timeline timeline";
+  grid-template-rows: var(--header-height) 1fr var(--timeline-height);
+  grid-template-columns: minmax(300px, 1fr) minmax(300px, 1fr) var(--scene-rail-width);
+  overflow: hidden;
+}
+
+.header {
+  grid-area: header;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-divider);
+  padding: 0 var(--spacing-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  z-index: 10;
+}
+
+.video-player {
+  grid-area: video;
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-divider);
+  padding: var(--spacing-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.transcript-editor {
+  grid-area: transcript;
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-divider);
+  padding: var(--spacing-md);
+  overflow-y: auto;
+}
+
+.scene-rail {
+  grid-area: scene-rail;
+  background-color: var(--color-surface-variant);
+  padding: var(--spacing-md);
+  overflow-y: auto;
+}
+
+.timeline {
+  grid-area: timeline;
+  background-color: var(--color-surface-variant);
+  border-top: 1px solid var(--color-divider);
+  padding: var(--spacing-md);
+  overflow-x: auto;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .app-container {
+    grid-template-areas:
+      "header header"
+      "video transcript"
+      "timeline timeline"
+      "scene-rail scene-rail";
+    grid-template-rows: var(--header-height) 1fr var(--timeline-height) auto;
+    grid-template-columns: minmax(300px, 1fr) minmax(300px, 1fr);
+  }
+  
+  .scene-rail {
+    border-top: 1px solid var(--color-divider);
+    height: 6rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    display: flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    grid-template-areas:
+      "header"
+      "video"
+      "transcript"
+      "timeline"
+      "scene-rail";
+    grid-template-rows: var(--header-height) 40vh auto var(--timeline-height) auto;
+    grid-template-columns: 1fr;
+  }
+} 

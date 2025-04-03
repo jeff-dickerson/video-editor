@@ -1,0 +1,17 @@
+.header {
+  display: flex;
+  flex-direction: column;
+}
+
+.header .logo {
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+  padding: var(--spacing-sm) 0;
+}
+
+.separator {
+  width: 1px;
+  height: 20px;
+  background-color: var(--color-divider);
+  margin: 0 var(--spacing-sm);
+} 

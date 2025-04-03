@@ -1,0 +1,127 @@
+.editor-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.editor-header {
+  padding: 20px;
+  background-color: #2a2a2a;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.editor-header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.main-nav a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  background-color: #444;
+}
+
+.main-nav a:hover {
+  background-color: #555;
+}
+
+.editor-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: #f9f9f9;
+}
+
+.error-message {
+  position: absolute;
+  bottom: var(--spacing-md);
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--color-error);
+  color: var(--color-text-inverted);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-sm);
+  z-index: 100;
+}
+
+.video-controls-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background-color: #1e1e1e;
+  border-top: 1px solid #333;
+}
+
+.transcribe-button {
+  padding: 8px 15px;
+  background-color: #007acc;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.transcribe-button:hover {
+  background-color: #0062a3;
+}
+
+.sync-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.auto-scroll-toggle {
+  padding: 6px 12px;
+  background-color: #333;
+  color: #ccc;
+  border: 1px solid #444;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.auto-scroll-toggle:hover {
+  background-color: #444;
+}
+
+.auto-scroll-toggle.active {
+  background-color: #145f96;
+  color: white;
+  border-color: #0078d4;
+}
+
+.scene-rail-container {
+  grid-area: scenes;
+  overflow: hidden;
+  background-color: #333;
+  border-top: 1px solid #444;
+  border-bottom: 1px solid #444;
+}
+
+/* Ensure this class is included in your grid layout definition */
+.app-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr auto auto auto;
+  grid-template-areas:
+    "header"
+    "video"
+    "transcript"
+    "scenes"
+    "timeline";
+  height: 100vh;
+  overflow: hidden;
+} 

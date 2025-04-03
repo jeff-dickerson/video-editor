@@ -1,0 +1,31 @@
+.settings-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.settings-header {
+  padding: 20px;
+  background-color: #2a2a2a;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.settings-header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.settings-main {
+  flex: 1;
+  padding: 20px;
+  background-color: #f9f9f9;
+}
+
+.settings-main h2 {
+  margin-top: 0;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+} 

@@ -1,0 +1,189 @@
+.scene-rail {
+  width: 100%;
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  background-color: #333;
+  color: #fff;
+  overflow: hidden;
+  position: relative;
+  border-top: 1px solid #555;
+  padding: 0;
+}
+
+.scene-rail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background-color: #222;
+  border-bottom: 1px solid #444;
+}
+
+.scene-rail-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.add-scene-button {
+  background-color: #007acc;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.add-scene-button:hover {
+  background-color: #0062a3;
+}
+
+.scenes-container {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #1e1e1e;
+}
+
+.scene-block {
+  position: absolute;
+  top: 10px;
+  height: calc(100% - 20px);
+  background-color: rgba(0, 122, 204, 0.3);
+  border: 1px solid rgba(0, 122, 204, 0.5);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.scene-block.current {
+  background-color: rgba(0, 122, 204, 0.5);
+  border-color: #007acc;
+}
+
+.scene-block.hovered {
+  background-color: rgba(0, 122, 204, 0.4);
+}
+
+.scene-title {
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  padding: 0 10px;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+  max-width: 100%;
+}
+
+.scene-boundary {
+  position: absolute;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 10;
+}
+
+.scene-boundary:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.scene-start {
+  left: 0;
+}
+
+.scene-end {
+  right: 0;
+}
+
+.current-time-marker {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  background-color: #f5a623;
+  z-index: 5;
+}
+
+/* Time labels that appear when hovering over scene boundaries */
+.scene-boundary::after {
+  content: attr(title);
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.scene-boundary:hover::after {
+  opacity: 1;
+}
+
+.scene-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-xs) 0;
+}
+
+.scene-item {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.scene-item:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.scene-thumbnail {
+  width: 100%;
+  height: 80px;
+  background-color: #000;
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+  margin-bottom: var(--spacing-xs);
+}
+
+.scene-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbnail-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: #333;
+}
+
+.scene-time {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-monospace);
+} 

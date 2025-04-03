@@ -1,0 +1,61 @@
+:root {
+  /* Color palette */
+  --color-primary: #2a68c9;
+  --color-primary-dark: #1a4b9c;
+  --color-primary-light: #5084d3;
+  
+  --color-secondary: #30be72;
+  --color-secondary-dark: #218654;
+  --color-secondary-light: #60d09a;
+  
+  --color-background: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-surface-variant: #f0f0f0;
+  
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #4d4d4d;
+  --color-text-hint: #767676;
+  --color-text-disabled: #a0a0a0;
+  --color-text-inverted: #ffffff;
+  
+  --color-divider: #e0e0e0;
+  --color-error: #e53935;
+  --color-warning: #f57c00;
+  --color-success: #43a047;
+  
+  /* Typography */
+  --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  --font-family-monospace: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  
+  --font-size-xs: 0.75rem;  /* 12px */
+  --font-size-sm: 0.875rem; /* 14px */
+  --font-size-md: 1rem;     /* 16px */
+  --font-size-lg: 1.125rem; /* 18px */
+  --font-size-xl: 1.25rem;  /* 20px */
+  --font-size-xxl: 1.5rem;  /* 24px */
+  
+  /* Spacing */
+  --spacing-xs: 0.25rem;  /* 4px */
+  --spacing-sm: 0.5rem;   /* 8px */
+  --spacing-md: 1rem;     /* 16px */
+  --spacing-lg: 1.5rem;   /* 24px */
+  --spacing-xl: 2rem;     /* 32px */
+  --spacing-xxl: 3rem;    /* 48px */
+  
+  /* UI Elements */
+  --border-radius-sm: 0.25rem; /* 4px */
+  --border-radius-md: 0.5rem;  /* 8px */
+  --border-radius-lg: 1rem;    /* 16px */
+  --border-radius-full: 9999px;
+  
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.12), 0 4px 6px rgba(0, 0, 0, 0.08);
+  
+  /* Layout */
+  --header-height: 3.5rem;   /* 56px */
+  --toolbar-height: 2.5rem;  /* 40px */
+  --footer-height: 2rem;     /* 32px */
+  --timeline-height: 10rem;  /* 160px */
+  --scene-rail-width: 12rem; /* 192px */
+} 
