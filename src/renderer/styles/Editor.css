@@ -124,4 +124,44 @@
     "timeline";
   height: 100vh;
   overflow: hidden;
+}
+
+.editor-content {
+  display: contents;
+}
+
+.editor-content.with-sidebar {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  grid-template-rows: 1fr;
+  grid-template-areas: "sidebar main";
+}
+
+.media-sidebar {
+  grid-area: sidebar;
+  height: 100%;
+  overflow: hidden;
+}
+
+.main-content {
+  display: contents;
+  grid-area: main;
+}
+
+.media-toggle {
+  padding: 8px 16px;
+  border-radius: 4px;
+  background-color: #444;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.media-toggle:hover {
+  background-color: #555;
+}
+
+.media-toggle.active {
+  background-color: #0078d4;
 } 
