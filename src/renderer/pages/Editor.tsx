@@ -3,9 +3,49 @@ import Header from '../components/header/Header';
 import VideoPlayer from '../components/video/VideoPlayer';
 import TranscriptEditor from '../components/transcript/TranscriptEditor';
 import Timeline from '../components/timeline/Timeline';
+import MultiTrackTimeline from '../components/timeline/MultiTrackTimeline';
 import SceneRail from '../components/scene/SceneRail';
 import SceneManager, { Scene } from '../components/scene/SceneManager';
+import MediaBrowser from '../components/media/MediaBrowser';
+import { TimelineProvider } from '../contexts/TimelineContext';
+import { useMedia, MediaItem } from '../contexts/MediaContext';
+import { transcribeMedia } from '../services/SidecarClient';
+import { useTimeline } from '../contexts/TimelineContext';
+import { TrackClip } from '../../shared/types/timeline';
+
+interface MultiTrackTimelineWrapperProps {
+  currentTime: number;
+  duration: number;
+  onSeek: (time: number) => void;
+}
+
+const MultiTrackTimelineWrapper: React.FC<MultiTrackTimelineWrapperProps> = ({
+  currentTime,
+  duration,
+  onSeek
+}) => {
+  const { updateClip, selectClip } = useTimeline();
+
+  const handleClipSelect = (clipId: string) => {
+    selectClip(clipId);
+  };
+
+  const handleClipUpdate = (trackId: string, clipId: string, updates: Partial<TrackClip>) => {
+    updateClip(trackId, clipId, updates);
+  };
+
+  return (
+    <MultiTrackTimeline
+      currentTime={currentTime}
+      duration={duration}
+      onSeek={onSeek}
+      onClipSelect={handleClipSelect}
+      onClipUpdate={handleClipUpdate}
+    />
+  );
+};
 import '../styles/Editor.css';
+import { Link } from 'react-router-dom';
 
 const Editor: React.FC = () => {
   const [videoSrc, setVideoSrc] = useState<string | null>(null);
@@ -17,6 +57,16 @@ const Editor: React.FC = () => {
   const [scenes, setScenes] = useState<Scene[]>([]);
   const [autoScroll, setAutoScroll] = useState<boolean>(true);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [showMediaBrowser, setShowMediaBrowser] = useState<boolean>(false);
+  const [useMultiTrack, setUseMultiTrack] = useState<boolean>(true);
+
+  // Handle media selection from the media browser
+  const handleMediaSelect = (item: MediaItem) => {
+    if (item.type === 'video' || item.type === 'audio') {
+      setVideoSrc(item.path);
+      setError(null);
+    }
+  };
 
   useEffect(() => {
     // Set up event listeners for video loading
@@ -77,17 +127,22 @@ const Editor: React.FC = () => {
     setIsPlaying(playing);
   };
 
-  // Start transcription
-  const handleTranscribe = () => {
+  // Start transcription (local sidecar — WhisperX/faster-whisper on GPU)
+  const handleTranscribe = async () => {
     if (!videoSrc) return;
-    
+
     setIsTranscribing(true);
     setError(null);
-    
-    window.api.transcribeVideo?.(videoSrc)
-      .catch(error => {
-        console.error('Failed to start transcription:', error);
-      });
+
+    try {
+      const result = await transcribeMedia(videoSrc);
+      setTranscript(result.text || '');
+    } catch (err) {
+      console.error('Failed to transcribe:', err);
+      setError(err instanceof Error ? err.message : 'Transcription failed');
+    } finally {
+      setIsTranscribing(false);
+    }
   };
 
   // Handle transcript text changes
@@ -154,63 +209,156 @@ const Editor: React.FC = () => {
     };
   }, [autoScroll]);
 
+  // Handle scene marker click in timeline
+  const handleSceneMarkerClick = (sceneId: string, time: number) => {
+    handleJumpToTime(time);
+  };
+
+  // Handle seeking from timeline
+  const handleTimelineSeek = (time: number) => {
+    handleJumpToTime(time);
+  };
+
+  // Convert scenes to timeline clips with proper start/end times
+  const getSceneClips = () => {
+    return scenes.map((scene, index) => {
+      const nextScene = scenes[index + 1];
+      const endTime = nextScene ? nextScene.startTime : videoDuration;
+      
+      return {
+        id: scene.id,
+        startTime: scene.startTime,
+        endTime: endTime,
+        label: scene.transcriptText ? scene.transcriptText.substring(0, 30) + '...' : `Scene ${scene.id}`,
+        transcriptText: scene.transcriptText
+      };
+    });
+  };
+
+  // Convert scenes to timeline markers (legacy fallback)
+  const getSceneMarkers = () => {
+    return scenes.map(scene => ({
+      id: scene.id,
+      time: scene.startTime,
+      label: scene.transcriptText ? scene.transcriptText.substring(0, 30) + '...' : `Scene ${scene.id}`
+    }));
+  };
+
+  // Handle scene clip click in timeline
+  const handleSceneClipClick = (sceneId: string, startTime: number) => {
+    handleJumpToTime(startTime);
+    // Scene highlighting will be handled automatically by the components
+    // based on current time and scene boundaries
+  };
+
   return (
     <div className="app-container">
-      <Header />
-      <div className="video-player">
-        <VideoPlayer 
-          src={videoSrc || undefined} 
-          onDurationChange={handleDurationChange}
-          onTimeUpdate={handleTimeUpdate}
-          onPlayPauseChange={handlePlayPauseChange}
-        />
-        <div className="video-controls-container">
-          {videoSrc && !isTranscribing && (
-            <button 
-              className="transcribe-button" 
-              onClick={handleTranscribe}
-            >
-              Transcribe Video
-            </button>
-          )}
-          <div className="sync-controls">
-            <button 
-              className={`auto-scroll-toggle ${autoScroll ? 'active' : ''}`}
-              onClick={handleToggleAutoScroll}
-              title={autoScroll ? "Disable auto-scroll (Ctrl+A)" : "Enable auto-scroll (Ctrl+A)"}
-            >
-              {autoScroll ? "Auto-scroll On" : "Auto-scroll Off"}
-            </button>
-          </div>
-        </div>
-        {error && (
-          <div className="error-message">
-            Error: {error}
+      <header className="editor-header">
+        <h1>Vid Studio</h1>
+        <nav className="main-nav">
+          <button 
+            className={`media-toggle ${showMediaBrowser ? 'active' : ''}`}
+            onClick={() => setShowMediaBrowser(!showMediaBrowser)}
+          >
+            {showMediaBrowser ? 'Hide Media' : 'Show Media'}
+          </button>
+          <button 
+            className={`media-toggle ${useMultiTrack ? 'active' : ''}`}
+            onClick={() => setUseMultiTrack(!useMultiTrack)}
+          >
+            {useMultiTrack ? 'Simple Timeline' : 'Multi-Track'}
+          </button>
+          <Link to="/">Studio</Link>
+          <Link to="/settings">Settings</Link>
+          <Link to="/timeline-demo">Timeline Demo</Link>
+          <Link to="/basic-demo">Basic Demo</Link>
+        </nav>
+      </header>
+      
+      <div className={`editor-content ${showMediaBrowser ? 'with-sidebar' : ''}`}>
+        {showMediaBrowser && (
+          <div className="media-sidebar">
+            <MediaBrowser onSelectMedia={handleMediaSelect} />
           </div>
         )}
-      </div>
-      <div className="transcript-editor">
-        <TranscriptEditor 
-          text={transcript}
-          isLoading={isTranscribing}
-          onTextChange={handleTranscriptChange}
-          currentVideoTime={currentVideoTime}
-          onJumpToTime={handleJumpToTime}
-          onCreateScene={handleCreateScene}
-          autoScroll={autoScroll && isPlaying}
-        />
-      </div>
-      <div className="scene-rail-container">
-        <SceneRail 
-          scenes={scenes}
-          videoDuration={videoDuration}
-          currentTime={currentVideoTime}
-          onSceneClick={handleSceneClick}
-          onAddScene={handleCreateScene}
-        />
-      </div>
-      <div className="timeline">
-        <Timeline duration={videoDuration} />
+        <div className="main-content">
+          <div className="video-player">
+            <VideoPlayer 
+              src={videoSrc || undefined} 
+              onDurationChange={handleDurationChange}
+              onTimeUpdate={handleTimeUpdate}
+              onPlayPauseChange={handlePlayPauseChange}
+            />
+            <div className="video-controls-container">
+              {videoSrc && !isTranscribing && (
+                <button 
+                  className="transcribe-button" 
+                  onClick={handleTranscribe}
+                >
+                  Transcribe Video
+                </button>
+              )}
+              <div className="sync-controls">
+                <button 
+                  className={`auto-scroll-toggle ${autoScroll ? 'active' : ''}`}
+                  onClick={handleToggleAutoScroll}
+                  title={autoScroll ? "Disable auto-scroll (Ctrl+A)" : "Enable auto-scroll (Ctrl+A)"}
+                >
+                  {autoScroll ? "Auto-scroll On" : "Auto-scroll Off"}
+                </button>
+              </div>
+            </div>
+            {error && (
+              <div className="error-message">
+                Error: {error}
+              </div>
+            )}
+          </div>
+          <div className="transcript-editor">
+            <TranscriptEditor 
+              text={transcript}
+              isLoading={isTranscribing}
+              onTextChange={handleTranscriptChange}
+              currentVideoTime={currentVideoTime}
+              onJumpToTime={handleJumpToTime}
+              onCreateScene={handleCreateScene}
+              autoScroll={autoScroll && isPlaying}
+            />
+          </div>
+          <div className="scene-rail-container">
+            <SceneRail 
+              scenes={scenes}
+              videoDuration={videoDuration}
+              currentTime={currentVideoTime}
+              onSceneClick={handleSceneClick}
+              onAddScene={handleCreateScene}
+            />
+          </div>
+          {/* Enhanced Timeline with scene clips */}
+          <div className="timeline">
+            {useMultiTrack ? (
+              <TimelineProvider initialDuration={videoDuration}>
+                <MultiTrackTimelineWrapper
+                  currentTime={currentVideoTime}
+                  duration={videoDuration}
+                  onSeek={handleTimelineSeek}
+                />
+              </TimelineProvider>
+            ) : (
+              <Timeline 
+                filePath={videoSrc || ''} 
+                currentTime={currentVideoTime}
+                duration={videoDuration}
+                onSeek={handleTimelineSeek}
+                sceneMarkers={getSceneMarkers()} // Legacy support
+                sceneClips={getSceneClips()} // New scene clips functionality
+                onSceneMarkerClick={handleSceneMarkerClick}
+                onSceneClipClick={handleSceneClipClick}
+                showAudioLevels={true}
+              />
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

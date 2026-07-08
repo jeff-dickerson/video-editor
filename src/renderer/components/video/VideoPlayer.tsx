@@ -1,8 +1,9 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
+import { toMediaUrl } from '../../services/mediaUrl';
 import './VideoPlayer.css';
 
 interface VideoPlayerProps {
-  src?: string;
+  src: string | null | undefined;
   onTimeUpdate?: (currentTime: number) => void;
   onDurationChange?: (duration: number) => void;
   onPlayPauseChange?: (isPlaying: boolean) => void;
@@ -169,7 +170,7 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({
         {src ? (
           <video
             ref={videoRef}
-            src={src}
+            src={src ? toMediaUrl(src) : undefined}
             onLoadedMetadata={() => {
               if (videoRef.current) {
                 setDuration(videoRef.current.duration);

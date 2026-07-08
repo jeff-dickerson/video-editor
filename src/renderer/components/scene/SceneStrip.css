@@ -1,0 +1,107 @@
+.scene-strip {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  overflow-x: auto;
+  border-top: 1px solid var(--border-color, #333);
+  background: var(--bg-secondary, #242428);
+}
+
+.scene-tile {
+  flex: 0 0 180px;
+  border: 1px solid var(--border-color, #444);
+  border-radius: 6px;
+  padding: 6px 8px;
+  cursor: pointer;
+  background: var(--bg-primary, #1e1e1e);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.scene-tile:hover {
+  border-color: var(--accent-color, #4a9eff);
+}
+
+.scene-tile.active {
+  border-color: var(--accent-color, #4a9eff);
+  box-shadow: 0 0 0 1px var(--accent-color, #4a9eff);
+}
+
+.scene-tile-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-secondary, #999);
+}
+
+.scene-index {
+  background: var(--accent-color, #4a9eff);
+  color: #fff;
+  border-radius: 3px;
+  padding: 0 5px;
+  font-weight: 600;
+}
+
+.scene-time {
+  flex: 1;
+}
+
+.scene-merge {
+  background: none;
+  border: none;
+  color: var(--text-secondary, #999);
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.scene-merge:hover {
+  color: #ff8a85;
+}
+
+.scene-tile-title {
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scene-layout {
+  background: var(--bg-secondary, #2d2d2d);
+  color: inherit;
+  border: 1px solid var(--border-color, #444);
+  border-radius: 4px;
+  font-size: 11px;
+  padding: 2px 4px;
+}
+
+.scene-text-layers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.scene-text-chip {
+  background: rgba(74, 158, 255, 0.12);
+  border: 1px solid rgba(74, 158, 255, 0.4);
+  color: inherit;
+  border-radius: 3px;
+  font-size: 11px;
+  padding: 1px 6px;
+  cursor: text;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scene-text-layers input {
+  background: var(--bg-secondary, #2d2d2d);
+  color: inherit;
+  border: 1px solid var(--accent-color, #4a9eff);
+  border-radius: 3px;
+  font-size: 11px;
+  padding: 1px 4px;
+  width: 100%;
+}

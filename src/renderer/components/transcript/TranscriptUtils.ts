@@ -6,6 +6,7 @@ export interface TranscriptWord {
   start: number;
   end: number;
   confidence?: number;
+  text?: string;
 }
 
 export interface TranscriptSegment {
@@ -114,7 +115,8 @@ export function findTimestampForPosition(
     
     // Iterate through words in this segment
     for (const word of segment.words) {
-      const wordLength = word.text.length;
+      const wordText = word.text || word.word;
+      const wordLength = wordText.length;
       
       // Check if the position is within this word's range
       if (
@@ -152,15 +154,17 @@ export function findWordAtTimestamp(
     if (!segment.words) continue;
     
     for (const word of segment.words) {
+      const wordText = word.text || word.word;
+      
       // If the timestamp is within this word's range or this is the first word after the timestamp
       if (timestamp >= word.start && timestamp <= word.end) {
         return {
-          word: word.text,
+          word: wordText,
           position: currentPosition
         };
       }
       
-      currentPosition += word.text.length + 1; // +1 for space
+      currentPosition += wordText.length + 1; // +1 for space
     }
   }
   
@@ -190,19 +194,21 @@ export function findNextWordAfterTimestamp(
     if (!segment.words) continue;
     
     for (const word of segment.words) {
+      const wordText = word.text || word.word;
+      
       if (word.start > timestamp) {
         const diff = word.start - timestamp;
         if (diff < closestDiff) {
           closestDiff = diff;
           closestWord = {
-            word: word.text,
+            word: wordText,
             position: currentPosition,
             timestamp: word.start
           };
         }
       }
       
-      currentPosition += word.text.length + 1; // +1 for space
+      currentPosition += wordText.length + 1; // +1 for space
     }
   }
   
