@@ -1,0 +1,87 @@
+// Jest setup file
+import '@testing-library/jest-dom';
+
+// Mock the window.api object (partial — tests only touch these members)
+window.api = {
+  apiKey: {
+    set: jest.fn(),
+    get: jest.fn(),
+    delete: jest.fn(),
+    exists: jest.fn(),
+    list: jest.fn(),
+    validate: jest.fn(),
+  },
+  settings: {
+    getAll: jest.fn(),
+    update: jest.fn(),
+    reset: jest.fn(),
+    getTranscription: jest.fn(),
+    updateTranscription: jest.fn(),
+    getApplication: jest.fn(),
+    updateApplication: jest.fn(),
+    getExport: jest.fn(),
+    updateExport: jest.fn(),
+    getAppearance: jest.fn(),
+    updateAppearance: jest.fn(),
+  },
+  waveform: {
+    generate: jest.fn(),
+    checkCache: jest.fn(),
+    clearCache: jest.fn(),
+    clearCacheForFile: jest.fn(),
+    onProgress: jest.fn(),
+    offProgress: jest.fn(),
+  },
+  sidecar: {
+    start: jest.fn(),
+    status: jest.fn(),
+    probe: jest.fn(),
+    transcribe: jest.fn(),
+    job: jest.fn(),
+    cancelJob: jest.fn(),
+    keptRanges: jest.fn(),
+    detectGaps: jest.fn(),
+    detectFillers: jest.fn(),
+    export: jest.fn(),
+    remux: jest.fn(),
+    captions: jest.fn(),
+    aiChat: jest.fn(),
+    ollamaModels: jest.fn(),
+    unloadAsr: jest.fn(),
+  },
+  recording: {
+    getSources: jest.fn(),
+    begin: jest.fn(),
+    append: jest.fn(),
+    end: jest.fn(),
+    discard: jest.fn(),
+  },
+  media: {
+    importFile: jest.fn(),
+    importFiles: jest.fn(),
+    getLibrary: jest.fn(),
+    getItem: jest.fn(),
+    getByType: jest.fn(),
+    search: jest.fn(),
+    delete: jest.fn(),
+    validate: jest.fn(),
+    showImportDialog: jest.fn(),
+  },
+  ping: jest.fn().mockResolvedValue('pong'),
+  handleVideoFile: jest.fn(),
+  onVideoLoaded: jest.fn(),
+  onVideoError: jest.fn(),
+  
+  // Transcription methods
+  setApiKey: jest.fn(),
+  setPreferredService: jest.fn(),
+  setDefaultLanguage: jest.fn(),
+  getTranscriptionServices: jest.fn(),
+  transcribeVideo: jest.fn(),
+  cancelTranscription: jest.fn(),
+  
+  // Transcription event listeners
+  onTranscriptionProgress: jest.fn(),
+  onTranscriptionComplete: jest.fn(),
+  onTranscriptionError: jest.fn(),
+}; 
