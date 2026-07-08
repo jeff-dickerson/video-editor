@@ -1,0 +1,5 @@
+# Core sidecar (CPU-only / no ASR). Enough to run the server, EDL math,
+# export via system ffmpeg, and AI provider routing.
+fastapi>=0.115
+uvicorn>=0.30
+pydantic>=2.7

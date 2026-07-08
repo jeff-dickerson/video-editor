@@ -1,0 +1,18 @@
+# GPU ASR stack for RTX 5080 (Blackwell, sm_120). Version pins matter:
+#   - torch >= 2.7 built for CUDA 12.8 (first release with sm_120 kernels)
+#   - ctranslate2 >= 4.7.0 (INT8 tensor-core padding fix for RTX 50-series;
+#     older versions crash with CUBLAS_STATUS_NOT_SUPPORTED on int8)
+#   - cuDNN 9.x only — a leftover cuDNN 8 on PATH causes
+#     "cudnn_ops_infer64_8.dll not found"
+#
+# Install torch first with the cu128 index, then the rest:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128
+#   pip install -r requirements-gpu.txt
+-r requirements.txt
+torch>=2.7
+torchaudio>=2.7
+ctranslate2>=4.7.0
+faster-whisper>=1.1.0
+whisperx>=3.4.3
+# Optional speaker diarization (gated HF models; set HF_TOKEN):
+# pyannote.audio>=3.3
