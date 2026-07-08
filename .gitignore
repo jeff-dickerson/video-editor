@@ -1,1 +1,48 @@
 node_modules
+package-lock.json
+structure.md
+.cursor-tasks.md
+
+# Build outputs
+/out
+/dist
+/.webpack
+
+# Logs
+*.log
+logs
+*.logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Operating system specific files
+.DS_Store
+Thumbs.db
+
+# Editor directories and files
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+
+# Python sidecar
+backend/.venv
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.pytest_cache
+backend/bin/
+*.pyc
+nul
+backend/dist/
+backend/build/
+progress.md
+1.1.0

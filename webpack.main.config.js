@@ -36,7 +36,13 @@ module.exports = {
       },
     ],
   },
+  output: {
+    filename: 'index.js'
+  },
   resolve: {
     extensions: ['.js', '.ts', '.jsx', '.tsx', '.css', '.json'],
+  },
+  infrastructureLogging: {
+    level: 'error',
   },
 }; 
