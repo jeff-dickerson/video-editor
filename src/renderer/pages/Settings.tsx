@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import SettingsPage from '../components/settings/SettingsPage';
 import '../styles/Settings.css';
 
 const Settings: React.FC = () => {
@@ -8,12 +9,11 @@ const Settings: React.FC = () => {
       <header className="settings-header">
         <h1>Settings</h1>
         <nav className="main-nav">
-          <Link to="/">Back to Editor</Link>
+          <Link to="/">Back to Studio</Link>
         </nav>
       </header>
-      <main className="settings-main">
-        <h2>Application Settings</h2>
-        <p>Settings options will appear here.</p>
+      <main className="settings-content-container">
+        <SettingsPage />
       </main>
     </div>
   );

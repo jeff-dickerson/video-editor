@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useMemo, useEffect, useRef } from 'react';
-import { createEditor, Descendant, Node as SlateNode, Editor, Range, Path } from 'slate';
+import { createEditor, Descendant, Node as SlateNode, Editor, Range, Path, Transforms } from 'slate';
 import { Slate, Editable, withReact, ReactEditor } from 'slate-react';
 import { withHistory } from 'slate-history';
 import './RichTextEditor.css';
@@ -168,7 +168,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({
     if (matchingNode) {
       try {
         const { path, node } = matchingNode;
-        Editor.select(editor, path);
+        Transforms.select(editor, path);
         Editor.addMark(editor, 'current', true);
         setCurrentWordNode(matchingNode);
 
@@ -192,7 +192,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({
     <div className={`rich-text-editor ${className}`} onClick={handleClick} ref={editorRef}>
       <Slate
         editor={editor}
-        value={value}
+        initialValue={value}
         onChange={handleChange}
       >
         <Editable

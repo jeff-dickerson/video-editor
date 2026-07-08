@@ -12,7 +12,7 @@ interface EditorToolbarProps {
 // Check if the format is currently active
 const isMarkActive = (editor: Editor, format: string) => {
   const marks = Editor.marks(editor);
-  return marks ? marks[format] === true : false;
+  return marks ? marks[format as keyof typeof marks] === true : false;
 };
 
 // Toggle a formatting mark

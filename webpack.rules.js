@@ -9,6 +9,10 @@ module.exports = [
   {
     test: /\.(m?js|node)$/,
     parser: { amd: false },
+    // The electron package is provided by the runtime (external), and the
+    // relocator scanning its index.js emits "invalid dependencies" warnings
+    // on Windows for every file in electron/dist.
+    exclude: /node_modules[\\/]electron[\\/]/,
     use: {
       loader: '@vercel/webpack-asset-relocator-loader',
       options: {
